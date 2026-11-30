@@ -28,7 +28,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.ui.graphics.Color
 
 
 @Composable
@@ -169,7 +168,7 @@ fun DiagnosisScreen(
                             },
                         shape = RoundedCornerShape(12.dp),
                         colors = CardDefaults.cardColors(
-                            containerColor = Color(0xFFF1F3F5)
+                            containerColor = MaterialTheme.colorScheme.surfaceVariant
                         ),
                         border = BorderStroke(
                             width = 1.dp,
@@ -188,7 +187,7 @@ fun DiagnosisScreen(
                             Text(
                                 text = cause,
                                 fontSize = 16.sp,
-                                color = Color(0xFF263238),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.weight(1f)
                             )
 
@@ -197,7 +196,7 @@ fun DiagnosisScreen(
                             Text(
                                 text = "›",
                                 fontSize = 30.sp,
-                                color = Color(0xFF526579)
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }

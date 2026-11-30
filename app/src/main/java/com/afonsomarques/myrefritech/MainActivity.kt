@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,6 +38,9 @@ import com.afonsomarques.myrefritech.screens.CarelEasyReferenceScreen
 import com.afonsomarques.myrefritech.screens.CarelEasyAlarmsScreen
 import com.afonsomarques.myrefritech.screens.CarelEasyParametersScreen
 import com.afonsomarques.myrefritech.screens.CarelEasyParameterAccessScreen
+import com.afonsomarques.myrefritech.screens.AdvancedSymptomScreen
+import com.afonsomarques.myrefritech.screens.AdvancedDiagnosisScreen
+import com.afonsomarques.myrefritech.screens.TechnicalCheckFlowScreen
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -52,7 +56,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             MyRefriTechTheme {
                 Scaffold(
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxSize(),
+                    containerColor = MaterialTheme.colorScheme.background,
+                    contentColor = MaterialTheme.colorScheme.onBackground
                 ) { innerPadding ->
 
                     val navController = rememberNavController()
@@ -113,11 +119,15 @@ class MainActivity : ComponentActivity() {
 
 
                         composable("rack") {
-                            SimpleInfoScreen(
-                                title = "Sistema Rack",
-                                description = "A investigação técnica do Sistema Rack será implementada em uma etapa futura.",
-                                onBackClick = {
-                                    navController.popBackStack()
+                            val module = advancedModuleById("rack")
+                            AdvancedSymptomScreen(
+                                module = module,
+                                onBackClick = { navController.popBackStack() },
+                                onSymptomSelected = { symptomIndex ->
+                                    navController.navigate("advanced_diagnosis/${module.id}/${symptomIndex}")
+                                },
+                                onFullScanClick = {
+                                    navController.navigate("advanced_scan/${module.id}")
                                 }
                             )
                         }
@@ -128,11 +138,16 @@ class MainActivity : ComponentActivity() {
                             val equipment = backStackEntry.arguments?.getString("equipment")
                                 ?: "Equipamento não informado"
 
-                            SimpleInfoScreen(
-                                title = equipment,
-                                description = "A investigação técnica deste equipamento será implementada em uma etapa futura.",
+                            RefrigerationScreen(
+                                equipment = equipment,
                                 onBackClick = {
                                     navController.popBackStack()
+                                },
+                                onFrozenSelected = {
+                                    navController.navigate("advanced_symptoms/frozen_room")
+                                },
+                                onChilledSelected = {
+                                    navController.navigate("advanced_symptoms/chilled_room")
                                 }
                             )
                         }
@@ -236,6 +251,66 @@ class MainActivity : ComponentActivity() {
                             )
                         }
 
+
+                        composable("advanced_symptoms/{moduleId}") { backStackEntry ->
+                            val module = advancedModuleById(
+                                backStackEntry.arguments?.getString("moduleId") ?: "rack"
+                            )
+                            AdvancedSymptomScreen(
+                                module = module,
+                                onBackClick = { navController.popBackStack() },
+                                onSymptomSelected = { symptomIndex ->
+                                    navController.navigate("advanced_diagnosis/${module.id}/${symptomIndex}")
+                                },
+                                onFullScanClick = {
+                                    navController.navigate("advanced_scan/${module.id}")
+                                }
+                            )
+                        }
+
+                        composable("advanced_diagnosis/{moduleId}/{symptomIndex}") { backStackEntry ->
+                            val module = advancedModuleById(
+                                backStackEntry.arguments?.getString("moduleId") ?: "rack"
+                            )
+                            val symptomIndex = backStackEntry.arguments?.getString("symptomIndex")?.toIntOrNull() ?: 0
+                            AdvancedDiagnosisScreen(
+                                module = module,
+                                symptomIndex = symptomIndex,
+                                onBackClick = { navController.popBackStack() },
+                                onCauseSelected = { causeIndex ->
+                                    navController.navigate(
+                                        "advanced_checks/${module.id}/${symptomIndex}/${causeIndex}"
+                                    )
+                                }
+                            )
+                        }
+
+                        composable("advanced_checks/{moduleId}/{symptomIndex}/{causeIndex}") { backStackEntry ->
+                            val module = advancedModuleById(
+                                backStackEntry.arguments?.getString("moduleId") ?: "rack"
+                            )
+                            val symptomIndex = backStackEntry.arguments?.getString("symptomIndex")?.toIntOrNull() ?: 0
+                            val causeIndex = backStackEntry.arguments?.getString("causeIndex")?.toIntOrNull() ?: 0
+                            val cause = module.symptoms.getOrNull(symptomIndex)?.causes?.getOrNull(causeIndex)
+                            if (cause != null) {
+                                TechnicalCheckFlowScreen(
+                                    title = cause.title,
+                                    checks = cause.checks,
+                                    onBackClick = { navController.popBackStack() }
+                                )
+                            }
+                        }
+
+                        composable("advanced_scan/{moduleId}") { backStackEntry ->
+                            val module = advancedModuleById(
+                                backStackEntry.arguments?.getString("moduleId") ?: "rack"
+                            )
+                            TechnicalCheckFlowScreen(
+                                title = "Varredura técnica completa — ${module.title}",
+                                checks = module.completeScan,
+                                onBackClick = { navController.popBackStack() }
+                            )
+                        }
 
                         composable("diagnosis") {
                             val symptom = navController.getBackStackEntry("symptoms/{equipment}")
@@ -415,18 +490,16 @@ fun SimpleInfoScreen(
 fun RefrigerationScreen(
     equipment: String,
     onBackClick: () -> Unit,
-    onSelfUnavailableClick: () -> Unit
+    onFrozenSelected: () -> Unit,
+    onChilledSelected: () -> Unit
 ) {
-
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(24.dp),
-
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-
         Text(
             text = equipment,
             fontSize = 24.sp,
@@ -437,7 +510,7 @@ fun RefrigerationScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "Selecione o sistema de refrigeração.",
+            text = "Selecione a aplicação da câmara fria.",
             fontSize = 16.sp,
             textAlign = TextAlign.Center
         )
@@ -445,23 +518,19 @@ fun RefrigerationScreen(
         Spacer(modifier = Modifier.height(24.dp))
 
         Button(
-            onClick = {
-                // Implementaremos a seleção do sistema posteriormente.
-            },
+            onClick = onFrozenSelected,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(text = "Sistema Rack")
+            Text(text = "Câmara de Produtos Congelados")
         }
 
         Spacer(modifier = Modifier.height(12.dp))
 
         Button(
-            onClick = {
-                onSelfUnavailableClick()
-            },
+            onClick = onChilledSelected,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(text = "Sistema Self")
+            Text(text = "Câmara de Produtos Resfriados")
         }
 
         Spacer(modifier = Modifier.height(12.dp))

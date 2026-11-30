@@ -10,7 +10,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -416,7 +415,7 @@ fun InvestigationScreen(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(12.dp),
                             colors = CardDefaults.cardColors(
-                                containerColor = Color(0xFFF1F3F5)
+                                containerColor = MaterialTheme.colorScheme.surfaceVariant
                             ),
                             border = BorderStroke(
                                 1.dp,
@@ -432,7 +431,7 @@ fun InvestigationScreen(
                                     text = "${index + 1}. ${check.title}",
                                     fontSize = 17.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF263238)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 Spacer(modifier = Modifier.height(8.dp))
@@ -440,7 +439,7 @@ fun InvestigationScreen(
                                 Text(
                                     text = check.description,
                                     fontSize = 14.sp,
-                                    color = Color(0xFF455A64)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 Spacer(modifier = Modifier.height(12.dp))
@@ -448,7 +447,7 @@ fun InvestigationScreen(
                                 Text(
                                     text = "Resultado da verificação:",
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Color(0xFF263238)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 listOf(
@@ -473,15 +472,15 @@ fun InvestigationScreen(
                                                 checkResults[index] = status
                                             },
                                             colors = RadioButtonDefaults.colors(
-                                                selectedColor = Color(0xFF263238),
-                                                unselectedColor = Color(0xFF455A64)
+                                                selectedColor = MaterialTheme.colorScheme.primary,
+                                                unselectedColor = MaterialTheme.colorScheme.primary
                                             )
                                         )
 
                                         Text(
                                             text = status,
                                             fontSize = 14.sp,
-                                            color = Color(0xFF263238)
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
                                 }
@@ -590,7 +589,7 @@ fun InvestigationScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(12.dp),
                                 colors = CardDefaults.cardColors(
-                                    containerColor = Color(0xFFFFF3E0)
+                                    containerColor = MaterialTheme.colorScheme.surfaceVariant
                                 )
                             ) {
 
@@ -602,7 +601,7 @@ fun InvestigationScreen(
                                         text = check.title,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 16.sp,
-                                        color = Color(0xFF263238)
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
 
                                     Spacer(modifier = Modifier.height(8.dp))
@@ -612,7 +611,7 @@ fun InvestigationScreen(
                                         Text(
                                             text = "• $action",
                                             fontSize = 14.sp,
-                                            color = Color(0xFF455A64),
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.padding(vertical = 3.dp)
                                         )
                                     }
@@ -669,7 +668,7 @@ fun InvestigationScreen(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(12.dp),
                             colors = CardDefaults.cardColors(
-                                containerColor = Color(0xFFF1F3F5)
+                                containerColor = MaterialTheme.colorScheme.surfaceVariant
                             ),
                             border = BorderStroke(
                                 1.dp,
@@ -685,7 +684,7 @@ fun InvestigationScreen(
                                     text = "${index + 1}. ${check.title}",
                                     fontSize = 17.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF263238)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 Spacer(modifier = Modifier.height(8.dp))
@@ -693,7 +692,7 @@ fun InvestigationScreen(
                                 Text(
                                     text = check.description,
                                     fontSize = 14.sp,
-                                    color = Color(0xFF455A64)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 Spacer(modifier = Modifier.height(12.dp))
@@ -701,7 +700,7 @@ fun InvestigationScreen(
                                 Text(
                                     text = "Resultado da verificação:",
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Color(0xFF263238)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 listOf(
@@ -726,15 +725,15 @@ fun InvestigationScreen(
                                                 individualCheckResults[index] = status
                                             },
                                             colors = RadioButtonDefaults.colors(
-                                                selectedColor = Color(0xFF263238),
-                                                unselectedColor = Color(0xFF455A64)
+                                                selectedColor = MaterialTheme.colorScheme.primary,
+                                                unselectedColor = MaterialTheme.colorScheme.primary
                                             )
                                         )
 
                                         Text(
                                             text = status,
                                             fontSize = 14.sp,
-                                            color = Color(0xFF263238)
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
                                 }
@@ -843,7 +842,7 @@ fun InvestigationScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(12.dp),
                                 colors = CardDefaults.cardColors(
-                                    containerColor = Color(0xFFFFF3E0)
+                                    containerColor = MaterialTheme.colorScheme.surfaceVariant
                                 )
                             ) {
 
@@ -855,7 +854,7 @@ fun InvestigationScreen(
                                         text = check.title,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 16.sp,
-                                        color = Color(0xFF263238)
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
 
                                     Spacer(modifier = Modifier.height(8.dp))
@@ -865,7 +864,7 @@ fun InvestigationScreen(
                                         Text(
                                             text = "• $action",
                                             fontSize = 14.sp,
-                                            color = Color(0xFF455A64),
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.padding(vertical = 3.dp)
                                         )
                                     }
@@ -952,7 +951,7 @@ fun InvestigationScreen(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(12.dp),
                             colors = CardDefaults.cardColors(
-                                containerColor = Color(0xFFF1F3F5)
+                                containerColor = MaterialTheme.colorScheme.surfaceVariant
                             ),
                             border = BorderStroke(
                                 1.dp,
@@ -968,7 +967,7 @@ fun InvestigationScreen(
                                     text = "${index + 1}. ${check.title}",
                                     fontSize = 17.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF263238)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 Spacer(modifier = Modifier.height(8.dp))
@@ -976,7 +975,7 @@ fun InvestigationScreen(
                                 Text(
                                     text = check.description,
                                     fontSize = 14.sp,
-                                    color = Color(0xFF455A64)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 Spacer(modifier = Modifier.height(12.dp))
@@ -984,7 +983,7 @@ fun InvestigationScreen(
                                 Text(
                                     text = "Resultado da verificação:",
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Color(0xFF263238)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 listOf(
@@ -1009,15 +1008,15 @@ fun InvestigationScreen(
                                                 checkResults[index] = status
                                             },
                                             colors = RadioButtonDefaults.colors(
-                                                selectedColor = Color(0xFF263238),
-                                                unselectedColor = Color(0xFF455A64)
+                                                selectedColor = MaterialTheme.colorScheme.primary,
+                                                unselectedColor = MaterialTheme.colorScheme.primary
                                             )
                                         )
 
                                         Text(
                                             text = status,
                                             fontSize = 14.sp,
-                                            color = Color(0xFF263238)
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
                                 }
@@ -1065,7 +1064,7 @@ fun InvestigationScreen(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(12.dp),
                             colors = CardDefaults.cardColors(
-                                containerColor = Color(0xFFF1F3F5)
+                                containerColor = MaterialTheme.colorScheme.surfaceVariant
                             ),
                             border = BorderStroke(
                                 1.dp,
@@ -1081,7 +1080,7 @@ fun InvestigationScreen(
                                     text = "${index + 1}. ${check.title}",
                                     fontSize = 17.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF263238)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 Spacer(modifier = Modifier.height(8.dp))
@@ -1089,7 +1088,7 @@ fun InvestigationScreen(
                                 Text(
                                     text = check.description,
                                     fontSize = 14.sp,
-                                    color = Color(0xFF455A64)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 Spacer(modifier = Modifier.height(12.dp))
@@ -1097,7 +1096,7 @@ fun InvestigationScreen(
                                 Text(
                                     text = "Resultado da verificação:",
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Color(0xFF263238)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 listOf(
@@ -1122,15 +1121,15 @@ fun InvestigationScreen(
                                                 checkResults[index] = status
                                             },
                                             colors = RadioButtonDefaults.colors(
-                                                selectedColor = Color(0xFF263238),
-                                                unselectedColor = Color(0xFF455A64)
+                                                selectedColor = MaterialTheme.colorScheme.primary,
+                                                unselectedColor = MaterialTheme.colorScheme.primary
                                             )
                                         )
 
                                         Text(
                                             text = status,
                                             fontSize = 14.sp,
-                                            color = Color(0xFF263238)
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
                                 }
@@ -1178,7 +1177,7 @@ fun InvestigationScreen(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(12.dp),
                             colors = CardDefaults.cardColors(
-                                containerColor = Color(0xFFF1F3F5)
+                                containerColor = MaterialTheme.colorScheme.surfaceVariant
                             ),
                             border = BorderStroke(
                                 1.dp,
@@ -1194,7 +1193,7 @@ fun InvestigationScreen(
                                     text = "${index + 1}. ${check.title}",
                                     fontSize = 17.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF263238)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 Spacer(modifier = Modifier.height(8.dp))
@@ -1202,7 +1201,7 @@ fun InvestigationScreen(
                                 Text(
                                     text = check.description,
                                     fontSize = 14.sp,
-                                    color = Color(0xFF455A64)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 Spacer(modifier = Modifier.height(12.dp))
@@ -1210,7 +1209,7 @@ fun InvestigationScreen(
                                 Text(
                                     text = "Resultado da verificação:",
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Color(0xFF263238)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 listOf(
@@ -1235,15 +1234,15 @@ fun InvestigationScreen(
                                                 checkResults[index] = status
                                             },
                                             colors = RadioButtonDefaults.colors(
-                                                selectedColor = Color(0xFF263238),
-                                                unselectedColor = Color(0xFF455A64)
+                                                selectedColor = MaterialTheme.colorScheme.primary,
+                                                unselectedColor = MaterialTheme.colorScheme.primary
                                             )
                                         )
 
                                         Text(
                                             text = status,
                                             fontSize = 14.sp,
-                                            color = Color(0xFF263238)
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
                                 }
@@ -1366,7 +1365,7 @@ fun InvestigationScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(12.dp),
                                 colors = CardDefaults.cardColors(
-                                    containerColor = Color(0xFFFFF3E0)
+                                    containerColor = MaterialTheme.colorScheme.surfaceVariant
                                 )
                             ) {
 
@@ -1378,7 +1377,7 @@ fun InvestigationScreen(
                                         text = check.title,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 16.sp,
-                                        color = Color(0xFF263238)
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
 
                                     Spacer(modifier = Modifier.height(8.dp))
@@ -1388,7 +1387,7 @@ fun InvestigationScreen(
                                         Text(
                                             text = "• $action",
                                             fontSize = 14.sp,
-                                            color = Color(0xFF455A64),
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.padding(vertical = 3.dp)
                                         )
                                     }
@@ -1444,7 +1443,7 @@ fun InvestigationScreen(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(12.dp),
                             colors = CardDefaults.cardColors(
-                                containerColor = Color(0xFFF1F3F5)
+                                containerColor = MaterialTheme.colorScheme.surfaceVariant
                             ),
                             border = BorderStroke(
                                 1.dp,
@@ -1458,7 +1457,7 @@ fun InvestigationScreen(
                                     text = "${index + 1}. ${check.title}",
                                     fontSize = 17.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF263238)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 Spacer(modifier = Modifier.height(8.dp))
@@ -1466,7 +1465,7 @@ fun InvestigationScreen(
                                 Text(
                                     text = check.description,
                                     fontSize = 14.sp,
-                                    color = Color(0xFF455A64)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 Spacer(modifier = Modifier.height(12.dp))
@@ -1474,7 +1473,7 @@ fun InvestigationScreen(
                                 Text(
                                     text = "Resultado da verificação:",
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Color(0xFF263238)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 listOf(
@@ -1498,15 +1497,15 @@ fun InvestigationScreen(
                                                 checkResults[index] = status
                                             },
                                             colors = RadioButtonDefaults.colors(
-                                                selectedColor = Color(0xFF263238),
-                                                unselectedColor = Color(0xFF455A64)
+                                                selectedColor = MaterialTheme.colorScheme.primary,
+                                                unselectedColor = MaterialTheme.colorScheme.primary
                                             )
                                         )
 
                                         Text(
                                             text = status,
                                             fontSize = 14.sp,
-                                            color = Color(0xFF263238)
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
                                 }
@@ -1553,7 +1552,7 @@ fun InvestigationScreen(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(12.dp),
                             colors = CardDefaults.cardColors(
-                                containerColor = Color(0xFFF1F3F5)
+                                containerColor = MaterialTheme.colorScheme.surfaceVariant
                             ),
                             border = BorderStroke(
                                 1.dp,
@@ -1569,7 +1568,7 @@ fun InvestigationScreen(
                                     text = "${index + 1}. ${check.title}",
                                     fontSize = 17.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF263238)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 Spacer(modifier = Modifier.height(8.dp))
@@ -1577,7 +1576,7 @@ fun InvestigationScreen(
                                 Text(
                                     text = check.description,
                                     fontSize = 14.sp,
-                                    color = Color(0xFF455A64)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 Spacer(modifier = Modifier.height(12.dp))
@@ -1585,7 +1584,7 @@ fun InvestigationScreen(
                                 Text(
                                     text = "Resultado da verificação:",
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Color(0xFF263238)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 listOf(
@@ -1610,15 +1609,15 @@ fun InvestigationScreen(
                                                 individualCheckResults[index] = status
                                             },
                                             colors = RadioButtonDefaults.colors(
-                                                selectedColor = Color(0xFF263238),
-                                                unselectedColor = Color(0xFF455A64)
+                                                selectedColor = MaterialTheme.colorScheme.primary,
+                                                unselectedColor = MaterialTheme.colorScheme.primary
                                             )
                                         )
 
                                         Text(
                                             text = status,
                                             fontSize = 14.sp,
-                                            color = Color(0xFF263238)
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
                                 }
@@ -1665,7 +1664,7 @@ fun InvestigationScreen(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(12.dp),
                             colors = CardDefaults.cardColors(
-                                containerColor = Color(0xFFF1F3F5)
+                                containerColor = MaterialTheme.colorScheme.surfaceVariant
                             ),
                             border = BorderStroke(
                                 1.dp,
@@ -1679,7 +1678,7 @@ fun InvestigationScreen(
                                     text = "${index + 1}. ${check.title}",
                                     fontSize = 17.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF263238)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 Spacer(modifier = Modifier.height(8.dp))
@@ -1687,7 +1686,7 @@ fun InvestigationScreen(
                                 Text(
                                     text = check.description,
                                     fontSize = 14.sp,
-                                    color = Color(0xFF455A64)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 Spacer(modifier = Modifier.height(12.dp))
@@ -1695,7 +1694,7 @@ fun InvestigationScreen(
                                 Text(
                                     text = "Resultado da verificação:",
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Color(0xFF263238)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 listOf(
@@ -1719,15 +1718,15 @@ fun InvestigationScreen(
                                                 checkResults[index] = status
                                             },
                                             colors = RadioButtonDefaults.colors(
-                                                selectedColor = Color(0xFF263238),
-                                                unselectedColor = Color(0xFF455A64)
+                                                selectedColor = MaterialTheme.colorScheme.primary,
+                                                unselectedColor = MaterialTheme.colorScheme.primary
                                             )
                                         )
 
                                         Text(
                                             text = status,
                                             fontSize = 14.sp,
-                                            color = Color(0xFF263238)
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
                                 }
@@ -1773,7 +1772,7 @@ fun InvestigationScreen(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(12.dp),
                             colors = CardDefaults.cardColors(
-                                containerColor = Color(0xFFF1F3F5)
+                                containerColor = MaterialTheme.colorScheme.surfaceVariant
                             ),
                             border = BorderStroke(
                                 1.dp,
@@ -1787,7 +1786,7 @@ fun InvestigationScreen(
                                     text = "${index + 1}. ${check.title}",
                                     fontSize = 17.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF263238)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 Spacer(modifier = Modifier.height(8.dp))
@@ -1795,7 +1794,7 @@ fun InvestigationScreen(
                                 Text(
                                     text = check.description,
                                     fontSize = 14.sp,
-                                    color = Color(0xFF455A64)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 Spacer(modifier = Modifier.height(12.dp))
@@ -1803,7 +1802,7 @@ fun InvestigationScreen(
                                 Text(
                                     text = "Resultado da verificação:",
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Color(0xFF263238)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 listOf(
@@ -1827,15 +1826,15 @@ fun InvestigationScreen(
                                                 checkResults[index] = status
                                             },
                                             colors = RadioButtonDefaults.colors(
-                                                selectedColor = Color(0xFF263238),
-                                                unselectedColor = Color(0xFF455A64)
+                                                selectedColor = MaterialTheme.colorScheme.primary,
+                                                unselectedColor = MaterialTheme.colorScheme.primary
                                             )
                                         )
 
                                         Text(
                                             text = status,
                                             fontSize = 14.sp,
-                                            color = Color(0xFF263238)
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
                                 }
@@ -1943,7 +1942,7 @@ fun InvestigationScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(12.dp),
                                 colors = CardDefaults.cardColors(
-                                    containerColor = Color(0xFFFFF3E0)
+                                    containerColor = MaterialTheme.colorScheme.surfaceVariant
                                 )
                             ) {
 
@@ -1955,7 +1954,7 @@ fun InvestigationScreen(
                                         text = check.title,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 16.sp,
-                                        color = Color(0xFF263238)
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
 
                                     Spacer(modifier = Modifier.height(8.dp))
@@ -1965,7 +1964,7 @@ fun InvestigationScreen(
                                         Text(
                                             text = "• $action",
                                             fontSize = 14.sp,
-                                            color = Color(0xFF455A64),
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.padding(vertical = 3.dp)
                                         )
                                     }
@@ -2079,7 +2078,7 @@ fun InvestigationScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(12.dp),
                                 colors = CardDefaults.cardColors(
-                                    containerColor = Color(0xFFFFF3E0)
+                                    containerColor = MaterialTheme.colorScheme.surfaceVariant
                                 )
                             ) {
                                 Column(
@@ -2089,7 +2088,7 @@ fun InvestigationScreen(
                                         text = check.title,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 16.sp,
-                                        color = Color(0xFF263238)
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
 
                                     Spacer(modifier = Modifier.height(8.dp))
@@ -2098,7 +2097,7 @@ fun InvestigationScreen(
                                         Text(
                                             text = "• $action",
                                             fontSize = 14.sp,
-                                            color = Color(0xFF455A64),
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.padding(vertical = 3.dp)
                                         )
                                     }
@@ -2211,7 +2210,7 @@ fun InvestigationScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(12.dp),
                                 colors = CardDefaults.cardColors(
-                                    containerColor = Color(0xFFFFF3E0)
+                                    containerColor = MaterialTheme.colorScheme.surfaceVariant
                                 )
                             ) {
                                 Column(
@@ -2221,7 +2220,7 @@ fun InvestigationScreen(
                                         text = check.title,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 16.sp,
-                                        color = Color(0xFF263238)
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
 
                                     Spacer(modifier = Modifier.height(8.dp))
@@ -2230,7 +2229,7 @@ fun InvestigationScreen(
                                         Text(
                                             text = "• $action",
                                             fontSize = 14.sp,
-                                            color = Color(0xFF455A64),
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.padding(vertical = 3.dp)
                                         )
                                     }
@@ -2347,7 +2346,7 @@ fun InvestigationScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(12.dp),
                                 colors = CardDefaults.cardColors(
-                                    containerColor = Color(0xFFFFF3E0)
+                                    containerColor = MaterialTheme.colorScheme.surfaceVariant
                                 )
                             ) {
 
@@ -2359,7 +2358,7 @@ fun InvestigationScreen(
                                         text = check.title,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 16.sp,
-                                        color = Color(0xFF263238)
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
 
                                     Spacer(modifier = Modifier.height(8.dp))
@@ -2369,7 +2368,7 @@ fun InvestigationScreen(
                                         Text(
                                             text = "• $action",
                                             fontSize = 14.sp,
-                                            color = Color(0xFF455A64),
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.padding(vertical = 3.dp)
                                         )
                                     }
@@ -2498,7 +2497,7 @@ fun InvestigationScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(12.dp),
                                 colors = CardDefaults.cardColors(
-                                    containerColor = Color(0xFFFFF3E0)
+                                    containerColor = MaterialTheme.colorScheme.surfaceVariant
                                 )
                             ) {
 
@@ -2510,7 +2509,7 @@ fun InvestigationScreen(
                                         text = check.title,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 16.sp,
-                                        color = Color(0xFF263238)
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
 
                                     Spacer(modifier = Modifier.height(8.dp))
@@ -2520,7 +2519,7 @@ fun InvestigationScreen(
                                         Text(
                                             text = "• $action",
                                             fontSize = 14.sp,
-                                            color = Color(0xFF455A64),
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.padding(vertical = 3.dp)
                                         )
                                     }
@@ -2634,7 +2633,7 @@ fun InvestigationScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(12.dp),
                                 colors = CardDefaults.cardColors(
-                                    containerColor = Color(0xFFFFF3E0)
+                                    containerColor = MaterialTheme.colorScheme.surfaceVariant
                                 )
                             ) {
                                 Column(
@@ -2644,7 +2643,7 @@ fun InvestigationScreen(
                                         text = check.title,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 16.sp,
-                                        color = Color(0xFF263238)
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
 
                                     Spacer(modifier = Modifier.height(8.dp))
@@ -2653,7 +2652,7 @@ fun InvestigationScreen(
                                         Text(
                                             text = "• $action",
                                             fontSize = 14.sp,
-                                            color = Color(0xFF455A64),
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.padding(vertical = 3.dp)
                                         )
                                     }
@@ -2709,7 +2708,7 @@ fun InvestigationScreen(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(12.dp),
                             colors = CardDefaults.cardColors(
-                                containerColor = Color(0xFFF1F3F5)
+                                containerColor = MaterialTheme.colorScheme.surfaceVariant
                             ),
                             border = BorderStroke(
                                 1.dp,
@@ -2725,7 +2724,7 @@ fun InvestigationScreen(
                                     text = "${index + 1}. ${check.title}",
                                     fontSize = 17.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF263238)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 Spacer(modifier = Modifier.height(8.dp))
@@ -2733,7 +2732,7 @@ fun InvestigationScreen(
                                 Text(
                                     text = check.description,
                                     fontSize = 14.sp,
-                                    color = Color(0xFF455A64)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 Spacer(modifier = Modifier.height(12.dp))
@@ -2741,7 +2740,7 @@ fun InvestigationScreen(
                                 Text(
                                     text = "Resultado da verificação:",
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Color(0xFF263238)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 listOf(
@@ -2766,15 +2765,15 @@ fun InvestigationScreen(
                                                 checkResults[index] = status
                                             },
                                             colors = RadioButtonDefaults.colors(
-                                                selectedColor = Color(0xFF263238),
-                                                unselectedColor = Color(0xFF455A64)
+                                                selectedColor = MaterialTheme.colorScheme.primary,
+                                                unselectedColor = MaterialTheme.colorScheme.primary
                                             )
                                         )
 
                                         Text(
                                             text = status,
                                             fontSize = 14.sp,
-                                            color = Color(0xFF263238)
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
                                 }
@@ -2883,7 +2882,7 @@ fun InvestigationScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(12.dp),
                                 colors = CardDefaults.cardColors(
-                                    containerColor = Color(0xFFFFF3E0)
+                                    containerColor = MaterialTheme.colorScheme.surfaceVariant
                                 )
                             ) {
 
@@ -2895,7 +2894,7 @@ fun InvestigationScreen(
                                         text = check.title,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 16.sp,
-                                        color = Color(0xFF263238)
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
 
                                     Spacer(modifier = Modifier.height(8.dp))
@@ -2905,7 +2904,7 @@ fun InvestigationScreen(
                                         Text(
                                             text = "• $action",
                                             fontSize = 14.sp,
-                                            color = Color(0xFF455A64),
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.padding(vertical = 3.dp)
                                         )
                                     }
