@@ -16,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
@@ -100,10 +101,15 @@ fun AppInformationCard(
 fun AppNoticeDialog(
     title: String,
     message: String,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    containerColor: Color = MaterialTheme.colorScheme.surface,
+    contentColor: Color = MaterialTheme.colorScheme.onSurface
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        containerColor = containerColor,
+        titleContentColor = contentColor,
+        textContentColor = contentColor,
         title = {
             Text(
                 text = title,
@@ -118,7 +124,10 @@ fun AppNoticeDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Entendi")
+                Text(
+                    text = "Entendi",
+                    color = MaterialTheme.colorScheme.primary
+                )
             }
         }
     )

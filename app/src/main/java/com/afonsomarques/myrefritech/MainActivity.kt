@@ -6,10 +6,12 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -178,10 +180,6 @@ class MainActivity : ComponentActivity() {
                                             isNavigationMenuExpanded = false
                                         }
                                     ) {
-                                        DropdownMenuItem(
-                                            text = { Text("Início") },
-                                            onClick = navigateToHome
-                                        )
                                         DropdownMenuItem(
                                             text = { Text("Configurações") },
                                             onClick = {
@@ -557,7 +555,9 @@ class MainActivity : ComponentActivity() {
                     AppNoticeDialog(
                         title = "Biblioteca técnica em preparação",
                         message = "Em breve, a Biblioteca técnica reunirá manuais e materiais de referência para consulta no aplicativo.",
-                        onDismiss = { showTechnicalLibraryNotice = false }
+                        onDismiss = { showTechnicalLibraryNotice = false },
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
 
@@ -565,7 +565,9 @@ class MainActivity : ComponentActivity() {
                     AppNoticeDialog(
                         title = "Régua de refrigerantes em preparação",
                         message = "A Régua de refrigerantes será implementada em uma futura atualização do MyRefriTech.",
-                        onDismiss = { showRefrigerantRulerNotice = false }
+                        onDismiss = { showRefrigerantRulerNotice = false },
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
                 }
@@ -747,14 +749,21 @@ fun SplashScreen(
     onFinished: () -> Unit
 ) {
     LaunchedEffect(Unit) {
-        delay(3500)
+        delay(4500)
         onFinished()
     }
 
-    Image(
-        painter = painterResource(id = R.drawable.splash_screen),
-        contentDescription = "MyRefriTech - Diagnóstico em refrigeração comercial",
-        modifier = Modifier.fillMaxSize(),
-        contentScale = ContentScale.Crop
-    )
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF061525)),
+        contentAlignment = Alignment.Center
+    ) {
+        Image(
+            painter = painterResource(id = R.drawable.splash_screen),
+            contentDescription = "MyRefriTech - Diagnóstico em refrigeração comercial",
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Fit
+        )
+    }
 }
