@@ -13,6 +13,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,6 +25,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.TopAppBar
@@ -85,6 +87,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         enableEdgeToEdge()
+        WindowCompat.setDecorFitsSystemWindows(window, false)
 
         val settingsViewModel = ViewModelProvider(
             this,
@@ -99,16 +102,6 @@ class MainActivity : ComponentActivity() {
                 ThemePreference.DARK -> true
             }
 
-            SideEffect {
-                WindowCompat.getInsetsController(window, window.decorView).apply {
-                    isAppearanceLightStatusBars = !isDarkTheme
-                    isAppearanceLightNavigationBars = !isDarkTheme
-                }
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    window.isNavigationBarContrastEnforced = false
-                }
-            }
-
             MyRefriTechTheme(
                 themePreference = appSettings.themePreference,
                 textScale = if (appSettings.isTextEnlarged) 1.15f else 1f
@@ -117,6 +110,21 @@ class MainActivity : ComponentActivity() {
                     val navController = rememberNavController()
                 val currentBackStackEntry by navController.currentBackStackEntryAsState()
                 val currentRoute = currentBackStackEntry?.destination?.route
+                val isSplashScreen = currentRoute == "splash"
+
+                SideEffect {
+                    WindowCompat.getInsetsController(window, window.decorView).apply {
+                        isAppearanceLightStatusBars = !isDarkTheme && !isSplashScreen
+                        isAppearanceLightNavigationBars = !isDarkTheme && !isSplashScreen
+                    }
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        window.statusBarColor = android.graphics.Color.TRANSPARENT
+                        window.navigationBarColor = android.graphics.Color.TRANSPARENT
+                        window.isStatusBarContrastEnforced = false
+                        window.isNavigationBarContrastEnforced = false
+                    }
+                }
+
                 var isNavigationMenuExpanded by remember { mutableStateOf(false) }
                 var showDevelopmentNotice by remember { mutableStateOf(false) }
                 var showTechnicalLibraryNotice by remember { mutableStateOf(false) }
@@ -133,6 +141,11 @@ class MainActivity : ComponentActivity() {
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
                     containerColor = Color.Transparent,
+                    contentWindowInsets = if (isSplashScreen) {
+                        WindowInsets(0, 0, 0, 0)
+                    } else {
+                        ScaffoldDefaults.contentWindowInsets
+                    },
                     contentColor = MaterialTheme.colorScheme.onBackground,
                     topBar = {
                         if (currentRoute != "splash") {
@@ -207,7 +220,11 @@ class MainActivity : ComponentActivity() {
                     NavHost(
                         navController = navController,
                         startDestination = "splash",
-                        modifier = Modifier.padding(innerPadding)
+                        modifier = if (isSplashScreen) {
+                            Modifier.fillMaxSize()
+                        } else {
+                            Modifier.padding(innerPadding)
+                        }
                     ) {
 
                         composable("splash") {
@@ -763,7 +780,7 @@ fun SplashScreen(
             painter = painterResource(id = R.drawable.splash_screen),
             contentDescription = "MyRefriTech - Diagnóstico em refrigeração comercial",
             modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.Fit
+            contentScale = ContentScale.Crop
         )
     }
 }
