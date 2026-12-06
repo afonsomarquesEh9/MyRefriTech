@@ -17,6 +17,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -121,6 +125,7 @@ fun DiagnosisScreen(
     ) {
         Text(
             text = "Investigação técnica",
+            modifier = Modifier.semantics { heading() },
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center
@@ -163,9 +168,10 @@ fun DiagnosisScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(vertical = 5.dp)
-                            .clickable {
-                                onCauseSelected(cause)
-                            },
+                            .clickable(
+                                role = Role.Button,
+                                onClick = { onCauseSelected(cause) }
+                            ),
                         shape = RoundedCornerShape(12.dp),
                         colors = CardDefaults.cardColors(
                             containerColor = MaterialTheme.colorScheme.surfaceVariant
@@ -195,6 +201,7 @@ fun DiagnosisScreen(
 
                             Text(
                                 text = "›",
+                                modifier = Modifier.clearAndSetSemantics { },
                                 fontSize = 30.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

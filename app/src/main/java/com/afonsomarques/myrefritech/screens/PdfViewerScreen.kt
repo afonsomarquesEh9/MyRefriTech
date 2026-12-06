@@ -27,6 +27,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.afonsomarques.myrefritech.R
 import java.io.File
@@ -75,7 +77,9 @@ fun PdfViewerScreen(
 
         Text(
             text = "Manual CAREL easy",
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier
+                .padding(16.dp)
+                .semantics { heading() }
         )
 
         LazyColumn(

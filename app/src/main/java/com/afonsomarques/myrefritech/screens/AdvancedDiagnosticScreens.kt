@@ -2,6 +2,7 @@ package com.afonsomarques.myrefritech.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -10,17 +11,29 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.afonsomarques.myrefritech.AdvancedModule
 import com.afonsomarques.myrefritech.DiagnosticCheck
+import com.afonsomarques.myrefritech.sharing.InvestigationShareButton
+import com.afonsomarques.myrefritech.sharing.InvestigationShareData
 
 @Composable
 fun AdvancedSymptomScreen(module: AdvancedModule, onBackClick: () -> Unit, onSymptomSelected: (Int) -> Unit, onFullScanClick: () -> Unit) {
     Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(module.title, fontSize = 24.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        Text(
+            text = module.title,
+            modifier = Modifier.semantics { heading() },
+            fontSize = 24.sp,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center
+        )
         Spacer(Modifier.height(12.dp))
         Text("Selecione a condição observada.", fontSize = 16.sp, textAlign = TextAlign.Center)
         Spacer(Modifier.height(16.dp))
@@ -43,7 +56,13 @@ fun AdvancedDiagnosisScreen(module: AdvancedModule, symptomIndex: Int, onBackCli
     val symptom = module.symptoms.getOrNull(symptomIndex) ?: return
     var showCauses by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("Investigação técnica", fontSize = 24.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        Text(
+            text = "Investigação técnica",
+            modifier = Modifier.semantics { heading() },
+            fontSize = 24.sp,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center
+        )
         Spacer(Modifier.height(16.dp))
         Text("Sintoma selecionado:", fontSize = 16.sp)
         Spacer(Modifier.height(8.dp))
@@ -74,17 +93,34 @@ fun AdvancedDiagnosisScreen(module: AdvancedModule, symptomIndex: Int, onBackCli
 }
 
 @Composable
-fun TechnicalCheckFlowScreen(title: String, checks: List<DiagnosticCheck>, onBackClick: () -> Unit) {
+fun TechnicalCheckFlowScreen(
+    title: String,
+    checks: List<DiagnosticCheck>,
+    shareData: InvestigationShareData,
+    onBackClick: () -> Unit
+) {
     val results = remember { mutableStateMapOf<Int, String>() }
     var showSummary by remember { mutableStateOf(false) }
     val statuses = listOf("Normal", "Anormalidade encontrada", "Não verificado")
     Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("Investigação da possível causa", fontSize = 24.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        Text(
+            text = "Investigação da possível causa",
+            modifier = Modifier.semantics { heading() },
+            fontSize = 24.sp,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center
+        )
         Spacer(Modifier.height(16.dp))
         Text(title, fontSize = 20.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         Spacer(Modifier.height(24.dp))
         if (!showSummary) {
-            LazyColumn(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            LazyColumn(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
+                contentPadding = PaddingValues(bottom = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
                 itemsIndexed(checks) { index, check ->
                     Card(
                         modifier = Modifier.fillMaxWidth(),
@@ -99,10 +135,20 @@ fun TechnicalCheckFlowScreen(title: String, checks: List<DiagnosticCheck>, onBac
                             Spacer(Modifier.height(12.dp))
                             Text("Resultado da verificação:", fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             statuses.forEach { status ->
-                                Row(Modifier.fillMaxWidth().clickable { results[index] = status }.padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .selectable(
+                                            selected = results[index] == status,
+                                            role = Role.RadioButton,
+                                            onClick = { results[index] = status }
+                                        )
+                                        .padding(vertical = 4.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
                                     RadioButton(
                                         selected = results[index] == status,
-                                        onClick = { results[index] = status },
+                                        onClick = null,
                                         colors = RadioButtonDefaults.colors(
                                             selectedColor = MaterialTheme.colorScheme.primary,
                                             unselectedColor = MaterialTheme.colorScheme.onSurfaceVariant
@@ -121,8 +167,11 @@ fun TechnicalCheckFlowScreen(title: String, checks: List<DiagnosticCheck>, onBac
             val normal = results.values.count { it == "Normal" }
             val pending = checks.size - abnormal - normal
             LazyColumn(
-                modifier = Modifier.weight(1f).fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
+                contentPadding = PaddingValues(top = 4.dp, bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 item {
                     Text("Resumo da investigação", fontSize = 20.sp, fontWeight = FontWeight.Bold)
@@ -134,8 +183,13 @@ fun TechnicalCheckFlowScreen(title: String, checks: List<DiagnosticCheck>, onBac
                     Text("Detalhamento dos resultados", fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 }
                 itemsIndexed(checks) { index, check ->
-                    Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 6.dp)
+                    ) {
                         Text(check.title, fontWeight = FontWeight.Bold)
+                        Spacer(Modifier.height(6.dp))
                         Text(results[index] ?: "Não verificado")
                     }
                     HorizontalDivider()
@@ -148,11 +202,14 @@ fun TechnicalCheckFlowScreen(title: String, checks: List<DiagnosticCheck>, onBac
                     if (results[index] == "Anormalidade encontrada") {
                         Card(
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(12.dp),
+                            shape = MaterialTheme.shapes.medium,
                             colors = CardDefaults.cardColors(
                                 containerColor = MaterialTheme.colorScheme.surfaceVariant
                             ),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                            border = BorderStroke(
+                                width = 1.dp,
+                                color = MaterialTheme.colorScheme.outlineVariant
+                            )
                         ) {
                             Column(Modifier.padding(16.dp)) {
                                 Text(
@@ -185,6 +242,8 @@ fun TechnicalCheckFlowScreen(title: String, checks: List<DiagnosticCheck>, onBac
             }
         }
         Spacer(Modifier.height(12.dp))
+        InvestigationShareButton(shareData = shareData)
+        Spacer(Modifier.height(12.dp))
         Button(onClick = onBackClick, modifier = Modifier.fillMaxWidth()) { Text("Voltar") }
     }
 }
@@ -195,7 +254,10 @@ private fun LightCard(onClick: () -> Unit, content: @Composable () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 5.dp)
-            .clickable(onClick = onClick),
+            .clickable(
+                role = Role.Button,
+                onClick = onClick
+            ),
         shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
@@ -207,7 +269,12 @@ private fun LightCard(onClick: () -> Unit, content: @Composable () -> Unit) {
         ) {
             Column(modifier = Modifier.weight(1f)) { content() }
             Spacer(Modifier.width(8.dp))
-            Text("›", fontSize = 30.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                text = "›",
+                modifier = Modifier.clearAndSetSemantics { },
+                fontSize = 30.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }

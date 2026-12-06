@@ -1,9 +1,14 @@
 package com.afonsomarques.myrefritech
 
+import android.os.Build
 import android.os.Bundle
+import androidx.lifecycle.ViewModelProvider
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -12,21 +17,38 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.navigation.NavHostController
+import androidx.core.view.WindowCompat
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.afonsomarques.myrefritech.settings.SettingsViewModel
+import com.afonsomarques.myrefritech.settings.SettingsViewModelFactory
 import com.afonsomarques.myrefritech.ui.theme.MyRefriTechTheme
+import com.afonsomarques.myrefritech.ui.theme.ThemePreference
 import com.afonsomarques.myrefritech.screens.HomeScreen
 import com.afonsomarques.myrefritech.screens.SymptomScreen
 import com.afonsomarques.myrefritech.screens.DiagnosisScreen
@@ -41,28 +63,149 @@ import com.afonsomarques.myrefritech.screens.CarelEasyParameterAccessScreen
 import com.afonsomarques.myrefritech.screens.AdvancedSymptomScreen
 import com.afonsomarques.myrefritech.screens.AdvancedDiagnosisScreen
 import com.afonsomarques.myrefritech.screens.TechnicalCheckFlowScreen
+import com.afonsomarques.myrefritech.screens.AboutScreen
+import com.afonsomarques.myrefritech.screens.SettingsScreen
+import com.afonsomarques.myrefritech.sharing.InvestigationShareData
+import com.afonsomarques.myrefritech.ui.components.AppNoticeDialog
+import com.afonsomarques.myrefritech.ui.components.SnowfallBackground
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.runtime.LaunchedEffect
 import kotlinx.coroutines.delay
 class MainActivity : ComponentActivity() {
 
+    @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         enableEdgeToEdge()
 
+        val settingsViewModel = ViewModelProvider(
+            this,
+            SettingsViewModelFactory(applicationContext)
+        )[SettingsViewModel::class.java]
+
         setContent {
-            MyRefriTechTheme {
+            val appSettings by settingsViewModel.settings.collectAsState()
+            val isDarkTheme = when (appSettings.themePreference) {
+                ThemePreference.SYSTEM -> isSystemInDarkTheme()
+                ThemePreference.LIGHT -> false
+                ThemePreference.DARK -> true
+            }
+
+            SideEffect {
+                WindowCompat.getInsetsController(window, window.decorView).apply {
+                    isAppearanceLightStatusBars = !isDarkTheme
+                    isAppearanceLightNavigationBars = !isDarkTheme
+                }
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    window.isNavigationBarContrastEnforced = false
+                }
+            }
+
+            MyRefriTechTheme(
+                themePreference = appSettings.themePreference,
+                textScale = if (appSettings.isTextEnlarged) 1.15f else 1f
+            ) {
+                SnowfallBackground {
+                    val navController = rememberNavController()
+                val currentBackStackEntry by navController.currentBackStackEntryAsState()
+                val currentRoute = currentBackStackEntry?.destination?.route
+                var isNavigationMenuExpanded by remember { mutableStateOf(false) }
+                var showDevelopmentNotice by remember { mutableStateOf(false) }
+                var showTechnicalLibraryNotice by remember { mutableStateOf(false) }
+                var showRefrigerantRulerNotice by remember { mutableStateOf(false) }
+                val navigateToHome: () -> Unit = {
+                    isNavigationMenuExpanded = false
+                    if (!navController.popBackStack("home", inclusive = false)) {
+                        navController.navigate("home") {
+                            launchSingleTop = true
+                        }
+                    }
+                }
+
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
-                    containerColor = MaterialTheme.colorScheme.background,
-                    contentColor = MaterialTheme.colorScheme.onBackground
+                    containerColor = Color.Transparent,
+                    contentColor = MaterialTheme.colorScheme.onBackground,
+                    topBar = {
+                        if (currentRoute != "splash") {
+                            TopAppBar(
+                                title = {
+                                    Text(
+                                        text = "MyRefriTech",
+                                        style = MaterialTheme.typography.titleLarge
+                                    )
+                                },
+                                colors = TopAppBarDefaults.topAppBarColors(
+                                    containerColor = Color.Transparent,
+                                    scrolledContainerColor = Color.Transparent,
+                                    titleContentColor = MaterialTheme.colorScheme.onSurface,
+                                    actionIconContentColor = MaterialTheme.colorScheme.primary
+                                ),
+                                actions = {
+                                    IconButton(
+                                        onClick = navigateToHome,
+                                        modifier = Modifier.semantics {
+                                            contentDescription = "Ir para a tela inicial"
+                                        }
+                                    ) {
+                                        Text(
+                                            text = "⌂",
+                                            fontSize = 28.sp
+                                        )
+                                    }
+
+                                    IconButton(
+                                        onClick = { isNavigationMenuExpanded = true },
+                                        modifier = Modifier.semantics {
+                                            contentDescription = "Abrir menu de navegação"
+                                        }
+                                    ) {
+                                        Text(
+                                            text = "⋮",
+                                            fontSize = 28.sp
+                                        )
+                                    }
+
+                                    DropdownMenu(
+                                        expanded = isNavigationMenuExpanded,
+                                        onDismissRequest = {
+                                            isNavigationMenuExpanded = false
+                                        }
+                                    ) {
+                                        DropdownMenuItem(
+                                            text = { Text("Início") },
+                                            onClick = navigateToHome
+                                        )
+                                        DropdownMenuItem(
+                                            text = { Text("Configurações") },
+                                            onClick = {
+                                                isNavigationMenuExpanded = false
+                                                navController.navigate("settings") {
+                                                    launchSingleTop = true
+                                                }
+                                            }
+                                        )
+                                        DropdownMenuItem(
+                                            text = { Text("Sobre o aplicativo") },
+                                            onClick = {
+                                                isNavigationMenuExpanded = false
+                                                navController.navigate("about") {
+                                                    launchSingleTop = true
+                                                }
+                                            }
+                                        )
+                                    }
+                                }
+                            )
+                        }
+                    }
                 ) { innerPadding ->
-
-                    val navController = rememberNavController()
-
                     NavHost(
                         navController = navController,
                         startDestination = "splash",
@@ -77,6 +220,7 @@ class MainActivity : ComponentActivity() {
                                             inclusive = true
                                         }
                                     }
+                                    showDevelopmentNotice = true
                                 }
                             )
                         }
@@ -88,10 +232,33 @@ class MainActivity : ComponentActivity() {
                                 },
                                 onControllersClick = {
                                     navController.navigate("controllers")
+                                },
+                                onTechnicalLibraryClick = {
+                                    showTechnicalLibraryNotice = true
+                                },
+                                onRefrigerantRulerClick = {
+                                    showRefrigerantRulerNotice = true
                                 }
                             )
                         }
 
+
+                        composable("settings") {
+                            SettingsScreen(
+                                themePreference = appSettings.themePreference,
+                                isTextEnlarged = appSettings.isTextEnlarged,
+                                onThemePreferenceChange = settingsViewModel::setThemePreference,
+                                onTextEnlargedChange = settingsViewModel::setTextEnlarged,
+                                onRestoreDefaults = settingsViewModel::restoreDefaults,
+                                onBackClick = { navController.popBackStack() }
+                            )
+                        }
+
+                        composable("about") {
+                            AboutScreen(
+                                onBackClick = { navController.popBackStack() }
+                            )
+                        }
 
                         composable("equipment") {
                             EquipmentScreen(
@@ -165,26 +332,14 @@ class MainActivity : ComponentActivity() {
                                     navController.popBackStack()
                                 },
                                 onSymptomSelected = { symptom ->
-
                                     if (symptom == "Alarme no controlador eletrônico") {
-
                                         navController.navigate("controllers")
-
                                     } else {
-
-                                        navController.getBackStackEntry("symptoms/{equipment}")
-                                            .savedStateHandle
-                                            .set("selected_symptom", symptom)
-
-                                        navController.getBackStackEntry("symptoms/{equipment}")
-                                            .savedStateHandle
-                                            .set("selected_equipment", equipment)
-
-                                        navController.navigate("diagnosis")
+                                        navController.navigate(
+                                            "diagnosis/${Uri.encode(equipment)}/${Uri.encode(symptom)}"
+                                        )
                                     }
                                 }
-
-
                             )
                         }
 
@@ -296,6 +451,12 @@ class MainActivity : ComponentActivity() {
                                 TechnicalCheckFlowScreen(
                                     title = cause.title,
                                     checks = cause.checks,
+                                    shareData = InvestigationShareData(
+                                        equipment = module.title,
+                                        symptom = module.symptoms.getOrNull(symptomIndex)?.title,
+                                        possibleCause = cause.title,
+                                        checks = cause.checks
+                                    ),
                                     onBackClick = { navController.popBackStack() }
                                 )
                             }
@@ -308,14 +469,21 @@ class MainActivity : ComponentActivity() {
                             TechnicalCheckFlowScreen(
                                 title = "Varredura técnica completa — ${module.title}",
                                 checks = module.completeScan,
+                                shareData = InvestigationShareData(
+                                    equipment = module.title,
+                                    symptom = null,
+                                    possibleCause = "Varredura técnica completa",
+                                    checks = module.completeScan,
+                                    isFullScan = true
+                                ),
                                 onBackClick = { navController.popBackStack() }
                             )
                         }
 
-                        composable("diagnosis") {
-                            val symptom = navController.getBackStackEntry("symptoms/{equipment}")
-                                .savedStateHandle
-                                .get<String>("selected_symptom")
+                        composable("diagnosis/{equipment}/{symptom}") { backStackEntry ->
+                            val equipment = backStackEntry.arguments?.getString("equipment")
+                                ?: "Equipamento não informado"
+                            val symptom = backStackEntry.arguments?.getString("symptom")
                                 ?: "Sintoma não informado"
 
                             DiagnosisScreen(
@@ -324,13 +492,9 @@ class MainActivity : ComponentActivity() {
                                     navController.popBackStack()
                                 },
                                 onCauseSelected = { cause ->
-                                    // A causa permanece no SavedStateHandle da rota diagnosis,
-                                    // de onde a tela seguinte a recupera.
-                                    navController.currentBackStackEntry
-                                        ?.savedStateHandle
-                                        ?.set("selected_cause", cause)
-
-                                    navController.navigate("investigation")
+                                    navController.navigate(
+                                        "investigation/${Uri.encode(equipment)}/${Uri.encode(symptom)}/${Uri.encode(cause)}"
+                                    )
                                 },
                                 onFullScanClick = {
                                     navController.navigate("full_scan")
@@ -338,14 +502,17 @@ class MainActivity : ComponentActivity() {
                             )
                         }
 
-                        composable("investigation") {
-
-                            val cause = navController.getBackStackEntry("diagnosis")
-                                .savedStateHandle
-                                .get<String>("selected_cause")
+                        composable("investigation/{equipment}/{symptom}/{cause}") { backStackEntry ->
+                            val equipment = backStackEntry.arguments?.getString("equipment")
+                                ?: "Equipamento não informado"
+                            val symptom = backStackEntry.arguments?.getString("symptom")
+                                ?: "Sintoma não informado"
+                            val cause = backStackEntry.arguments?.getString("cause")
                                 ?: "Causa não informada"
 
                             InvestigationScreen(
+                                equipment = equipment,
+                                symptom = symptom,
                                 cause = cause,
                                 onBackClick = {
                                     navController.popBackStack()
@@ -377,6 +544,31 @@ class MainActivity : ComponentActivity() {
                         }
                     }
                 }
+
+                if (showDevelopmentNotice) {
+                    AppNoticeDialog(
+                        title = "Versão 1.0",
+                        message = "O MyRefriTech está em constante desenvolvimento e receberá atualizações com melhorias de funcionalidades, qualidade, conteúdo técnico e correções de falhas ou inconsistências.",
+                        onDismiss = { showDevelopmentNotice = false }
+                    )
+                }
+
+                if (showTechnicalLibraryNotice) {
+                    AppNoticeDialog(
+                        title = "Biblioteca técnica em preparação",
+                        message = "Em breve, a Biblioteca técnica reunirá manuais e materiais de referência para consulta no aplicativo.",
+                        onDismiss = { showTechnicalLibraryNotice = false }
+                    )
+                }
+
+                if (showRefrigerantRulerNotice) {
+                    AppNoticeDialog(
+                        title = "Régua de refrigerantes em preparação",
+                        message = "A Régua de refrigerantes será implementada em uma futura atualização do MyRefriTech.",
+                        onDismiss = { showRefrigerantRulerNotice = false }
+                    )
+                }
+                }
             }
         }
     }
@@ -392,6 +584,7 @@ fun EquipmentScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(24.dp),
 
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -400,6 +593,7 @@ fun EquipmentScreen(
 
         Text(
             text = "Selecione o equipamento",
+            modifier = Modifier.semantics { heading() },
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center
@@ -455,6 +649,7 @@ fun SimpleInfoScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(24.dp),
 
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -463,6 +658,7 @@ fun SimpleInfoScreen(
 
         Text(
             text = title,
+            modifier = Modifier.semantics { heading() },
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center
@@ -496,12 +692,14 @@ fun RefrigerationScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         Text(
             text = equipment,
+            modifier = Modifier.semantics { heading() },
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center

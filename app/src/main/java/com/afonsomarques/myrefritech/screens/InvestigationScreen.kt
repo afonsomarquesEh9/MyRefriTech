@@ -2,6 +2,7 @@ package com.afonsomarques.myrefritech.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -10,6 +11,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -65,8 +67,12 @@ import com.afonsomarques.myrefritech.incorrectSetpointChecks
 import com.afonsomarques.myrefritech.solenoidCoilPowerFailureChecks
 import com.afonsomarques.myrefritech.kvpValveFailureChecks
 import com.afonsomarques.myrefritech.localElectricalOrControlProblemsChecks
+import com.afonsomarques.myrefritech.sharing.InvestigationShareButton
+import com.afonsomarques.myrefritech.sharing.InvestigationShareData
 @Composable
 fun InvestigationScreen(
+    equipment: String,
+    symptom: String,
     cause: String,
     onBackClick: () -> Unit
 ) {
@@ -459,18 +465,20 @@ fun InvestigationScreen(
                                     Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .clickable {
-                                                checkResults[index] = status
-                                            }
+                                            .selectable(
+                                                selected = checkResults[index] == status,
+                                                role = Role.RadioButton,
+                                                onClick = {
+                                                    checkResults[index] = status
+                                                }
+                                            )
                                             .padding(vertical = 5.dp),
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
 
                                         RadioButton(
                                             selected = checkResults[index] == status,
-                                            onClick = {
-                                                checkResults[index] = status
-                                            },
+                                            onClick = null,
                                             colors = RadioButtonDefaults.colors(
                                                 selectedColor = MaterialTheme.colorScheme.primary,
                                                 unselectedColor = MaterialTheme.colorScheme.primary
@@ -587,9 +595,13 @@ fun InvestigationScreen(
 
                             Card(
                                 modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(12.dp),
+                                shape = MaterialTheme.shapes.medium,
                                 colors = CardDefaults.cardColors(
                                     containerColor = MaterialTheme.colorScheme.surfaceVariant
+                                ),
+                                border = BorderStroke(
+                                    width = 1.dp,
+                                    color = MaterialTheme.colorScheme.outlineVariant
                                 )
                             ) {
 
@@ -712,18 +724,20 @@ fun InvestigationScreen(
                                     Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .clickable {
-                                                individualCheckResults[index] = status
-                                            }
+                                            .selectable(
+                                                selected = individualCheckResults[index] == status,
+                                                role = Role.RadioButton,
+                                                onClick = {
+                                                    individualCheckResults[index] = status
+                                                }
+                                            )
                                             .padding(vertical = 5.dp),
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
 
                                         RadioButton(
                                             selected = individualCheckResults[index] == status,
-                                            onClick = {
-                                                individualCheckResults[index] = status
-                                            },
+                                            onClick = null,
                                             colors = RadioButtonDefaults.colors(
                                                 selectedColor = MaterialTheme.colorScheme.primary,
                                                 unselectedColor = MaterialTheme.colorScheme.primary
@@ -995,18 +1009,20 @@ fun InvestigationScreen(
                                     Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .clickable {
-                                                checkResults[index] = status
-                                            }
+                                            .selectable(
+                                                selected = checkResults[index] == status,
+                                                role = Role.RadioButton,
+                                                onClick = {
+                                                    checkResults[index] = status
+                                                }
+                                            )
                                             .padding(vertical = 5.dp),
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
 
                                         RadioButton(
                                             selected = checkResults[index] == status,
-                                            onClick = {
-                                                checkResults[index] = status
-                                            },
+                                            onClick = null,
                                             colors = RadioButtonDefaults.colors(
                                                 selectedColor = MaterialTheme.colorScheme.primary,
                                                 unselectedColor = MaterialTheme.colorScheme.primary
@@ -1108,18 +1124,20 @@ fun InvestigationScreen(
                                     Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .clickable {
-                                                checkResults[index] = status
-                                            }
+                                            .selectable(
+                                                selected = checkResults[index] == status,
+                                                role = Role.RadioButton,
+                                                onClick = {
+                                                    checkResults[index] = status
+                                                }
+                                            )
                                             .padding(vertical = 5.dp),
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
 
                                         RadioButton(
                                             selected = checkResults[index] == status,
-                                            onClick = {
-                                                checkResults[index] = status
-                                            },
+                                            onClick = null,
                                             colors = RadioButtonDefaults.colors(
                                                 selectedColor = MaterialTheme.colorScheme.primary,
                                                 unselectedColor = MaterialTheme.colorScheme.primary
@@ -1221,18 +1239,20 @@ fun InvestigationScreen(
                                     Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .clickable {
-                                                checkResults[index] = status
-                                            }
+                                            .selectable(
+                                                selected = checkResults[index] == status,
+                                                role = Role.RadioButton,
+                                                onClick = {
+                                                    checkResults[index] = status
+                                                }
+                                            )
                                             .padding(vertical = 5.dp),
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
 
                                         RadioButton(
                                             selected = checkResults[index] == status,
-                                            onClick = {
-                                                checkResults[index] = status
-                                            },
+                                            onClick = null,
                                             colors = RadioButtonDefaults.colors(
                                                 selectedColor = MaterialTheme.colorScheme.primary,
                                                 unselectedColor = MaterialTheme.colorScheme.primary
@@ -1485,17 +1505,19 @@ fun InvestigationScreen(
                                     Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .clickable {
-                                                checkResults[index] = status
-                                            }
+                                            .selectable(
+                                                selected = checkResults[index] == status,
+                                                role = Role.RadioButton,
+                                                onClick = {
+                                                    checkResults[index] = status
+                                                }
+                                            )
                                             .padding(vertical = 5.dp),
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         RadioButton(
                                             selected = checkResults[index] == status,
-                                            onClick = {
-                                                checkResults[index] = status
-                                            },
+                                            onClick = null,
                                             colors = RadioButtonDefaults.colors(
                                                 selectedColor = MaterialTheme.colorScheme.primary,
                                                 unselectedColor = MaterialTheme.colorScheme.primary
@@ -1596,18 +1618,20 @@ fun InvestigationScreen(
                                     Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .clickable {
-                                                individualCheckResults[index] = status
-                                            }
+                                            .selectable(
+                                                selected = individualCheckResults[index] == status,
+                                                role = Role.RadioButton,
+                                                onClick = {
+                                                    individualCheckResults[index] = status
+                                                }
+                                            )
                                             .padding(vertical = 5.dp),
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
 
                                         RadioButton(
                                             selected = individualCheckResults[index] == status,
-                                            onClick = {
-                                                individualCheckResults[index] = status
-                                            },
+                                            onClick = null,
                                             colors = RadioButtonDefaults.colors(
                                                 selectedColor = MaterialTheme.colorScheme.primary,
                                                 unselectedColor = MaterialTheme.colorScheme.primary
@@ -1706,17 +1730,19 @@ fun InvestigationScreen(
                                     Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .clickable {
-                                                checkResults[index] = status
-                                            }
+                                            .selectable(
+                                                selected = checkResults[index] == status,
+                                                role = Role.RadioButton,
+                                                onClick = {
+                                                    checkResults[index] = status
+                                                }
+                                            )
                                             .padding(vertical = 5.dp),
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         RadioButton(
                                             selected = checkResults[index] == status,
-                                            onClick = {
-                                                checkResults[index] = status
-                                            },
+                                            onClick = null,
                                             colors = RadioButtonDefaults.colors(
                                                 selectedColor = MaterialTheme.colorScheme.primary,
                                                 unselectedColor = MaterialTheme.colorScheme.primary
@@ -1814,17 +1840,19 @@ fun InvestigationScreen(
                                     Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .clickable {
-                                                checkResults[index] = status
-                                            }
+                                            .selectable(
+                                                selected = checkResults[index] == status,
+                                                role = Role.RadioButton,
+                                                onClick = {
+                                                    checkResults[index] = status
+                                                }
+                                            )
                                             .padding(vertical = 5.dp),
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         RadioButton(
                                             selected = checkResults[index] == status,
-                                            onClick = {
-                                                checkResults[index] = status
-                                            },
+                                            onClick = null,
                                             colors = RadioButtonDefaults.colors(
                                                 selectedColor = MaterialTheme.colorScheme.primary,
                                                 unselectedColor = MaterialTheme.colorScheme.primary
@@ -2752,18 +2780,20 @@ fun InvestigationScreen(
                                     Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .clickable {
-                                                checkResults[index] = status
-                                            }
+                                            .selectable(
+                                                selected = checkResults[index] == status,
+                                                role = Role.RadioButton,
+                                                onClick = {
+                                                    checkResults[index] = status
+                                                }
+                                            )
                                             .padding(vertical = 5.dp),
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
 
                                         RadioButton(
                                             selected = checkResults[index] == status,
-                                            onClick = {
-                                                checkResults[index] = status
-                                            },
+                                            onClick = null,
                                             colors = RadioButtonDefaults.colors(
                                                 selectedColor = MaterialTheme.colorScheme.primary,
                                                 unselectedColor = MaterialTheme.colorScheme.primary
@@ -2841,23 +2871,19 @@ fun InvestigationScreen(
                     }
 
                     itemsIndexed(checksForCause) { index, check ->
-
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(vertical = 6.dp)
                         ) {
-
                             Text(
                                 text = check.title,
                                 fontWeight = FontWeight.Bold
                             )
-
                             Text(
                                 text = checkResults[index] ?: "Não verificado"
                             )
                         }
-
                         HorizontalDivider()
                     }
 
@@ -2880,9 +2906,13 @@ fun InvestigationScreen(
 
                             Card(
                                 modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(12.dp),
+                                shape = MaterialTheme.shapes.medium,
                                 colors = CardDefaults.cardColors(
                                     containerColor = MaterialTheme.colorScheme.surfaceVariant
+                                ),
+                                border = BorderStroke(
+                                    width = 1.dp,
+                                    color = MaterialTheme.colorScheme.outlineVariant
                                 )
                             ) {
 
@@ -2973,6 +3003,17 @@ fun InvestigationScreen(
         {
             Spacer(modifier = Modifier.weight(1f))
         }
+
+        InvestigationShareButton(
+            shareData = InvestigationShareData(
+                equipment = equipment,
+                symptom = symptom,
+                possibleCause = cause,
+                checks = checksForCause
+            )
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
 
         Button(
             onClick = onBackClick,
