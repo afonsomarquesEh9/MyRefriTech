@@ -76,8 +76,6 @@ fun InvestigationScreen(
     cause: String,
     onBackClick: () -> Unit
 ) {
-    // Esta máquina de estados escolhe o primeiro passo compatível com a causa
-    // e permite reutilizar a mesma tela para os diferentes roteiros de investigação.
     var currentStep by remember {
         mutableStateOf(
             when (cause) {
