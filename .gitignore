@@ -13,8 +13,29 @@ local.properties
 .externalNativeBuild/
 .cxx/
 
-# Arquivos gerados pelo Android
+# Arquivos gerados pelo Android e Kotlin
 captures/
+.kotlin/
+
+# Arquivos de distribuição
+/app/release/
+*.apk
+*.aab
+output-metadata.json
+mapping.txt
+
+# Chaves de assinatura e credenciais
+*.jks
+*.keystore
+*.p12
+keystore.properties
+signing.properties
+secrets.properties
+.env
+.env.*
+
+# Arquivos de log
+*.log
 
 # Sistema operacional
 .DS_Store
