@@ -28,7 +28,6 @@ As funcionalidades serão desenvolvidas gradualmente, começando pelo diagnósti
 
 ## Próximas etapas
 
-* [ ] Desenvolver os fluxos de diagnóstico.
 * [ ] Organizar a biblioteca de informações técnicas.
 * [ ] Adicionar novos sintomas e possíveis causas de falhas.
 * [ ] Melhorar a interface e a experiência de uso.
