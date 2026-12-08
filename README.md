@@ -74,4 +74,18 @@ O aplicativo continuará recebendo melhorias e novas funcionalidades conforme as
 
 O MyRefriTech foi desenvolvido como parte da Atividade Extensionista II do curso de Tecnologia em Análise e Desenvolvimento de Sistemas do Centro Universitário Internacional UNINTER.
 
-O projeto tem como objetivo aplicar conhecimentos de desenvolvimento de software na resolução
+O projeto tem como objetivo aplicar conhecimentos de desenvolvimento de software na resolução de problemas reais, contribuindo com a comunidade de profissionais de refrigeração comercial.
+
+Sobre mim
+
+Sou técnico de refrigeração comercial há 12 anos e atualmente curso Análise e Desenvolvimento de Sistemas. Tenho interesse em desenvolvimento de software e estou buscando unir minha experiência profissional aos conhecimentos de programação.
+
+Criei o MyRefriTech para trabalhar em um projeto próprio, aprender novas tecnologias e desenvolver uma solução para um problema que conheço de perto.
+
+Observação
+
+O MyRefriTech é uma ferramenta de apoio ao diagnóstico técnico. Suas orientações não substituem o conhecimento profissional, os procedimentos de segurança ou as recomendações dos fabricantes dos equipamentos.
+
+MyRefriTech — Nós caçamos os problemas com você.
+
+Desenvolvido por Afonso Cézar Marques da Silva.
