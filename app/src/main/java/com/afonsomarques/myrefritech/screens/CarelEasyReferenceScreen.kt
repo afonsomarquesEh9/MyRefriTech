@@ -1,5 +1,7 @@
 package com.afonsomarques.myrefritech.screens
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
@@ -20,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -30,13 +33,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.afonsomarques.myrefritech.R
 
+private const val CAREL_EASY_MANUAL_URL =
+    "https://www.carel.com/documents/10191/0/%2B030220791/172eda78-6c81-4ca8-aa3d-50190c4736ba?version=1.0"
+
 @Composable
 fun CarelEasyReferenceScreen(
     onBackClick: () -> Unit,
-    onManualClick: () -> Unit,
     onAlarmsClick: () -> Unit,
     onParametersClick: () -> Unit
 ) {
+    val context = LocalContext.current
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -79,11 +86,15 @@ fun CarelEasyReferenceScreen(
                         .height(180.dp)
                         .clickable(
                             role = Role.Button,
-                            onClick = onManualClick
+                            onClick = {
+                                context.startActivity(
+                                    Intent(Intent.ACTION_VIEW, Uri.parse(CAREL_EASY_MANUAL_URL))
+                                )
+                            }
                         )
                 )
                 Spacer(Modifier.height(8.dp))
-                Text("Toque na imagem para abrir o manual offline.", fontSize = 14.sp, textAlign = TextAlign.Center)
+                Text("Toque na imagem para consultar o manual oficial do fabricante.", fontSize = 14.sp, textAlign = TextAlign.Center)
             }
         }
         Spacer(Modifier.height(20.dp))

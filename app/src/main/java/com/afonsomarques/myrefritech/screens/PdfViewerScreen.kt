@@ -30,20 +30,20 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.afonsomarques.myrefritech.R
+import androidx.annotation.RawRes
 import java.io.File
 
 @Composable
 fun PdfViewerScreen(
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
+    @RawRes pdfResourceId: Int,
+    title: String
 ) {
     val context = LocalContext.current
 
-    val pdfFile = remember {
-        File(context.cacheDir, "manual_carel_easy.pdf").apply {
-            context.resources.openRawResource(
-                R.raw.manual_carel_easy
-            ).use { input ->
+    val pdfFile = remember(pdfResourceId) {
+        File(context.cacheDir, "manual.pdf").apply {
+            context.resources.openRawResource(pdfResourceId).use { input ->
                 outputStream().use { output ->
                     input.copyTo(output)
                 }
@@ -76,7 +76,7 @@ fun PdfViewerScreen(
     ) {
 
         Text(
-            text = "Manual CAREL easy",
+            text = title,
             modifier = Modifier
                 .padding(16.dp)
                 .semantics { heading() }

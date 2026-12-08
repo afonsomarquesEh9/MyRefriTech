@@ -59,7 +59,6 @@ import com.afonsomarques.myrefritech.screens.DiagnosisScreen
 import android.net.Uri
 import com.afonsomarques.myrefritech.screens.InvestigationScreen
 import com.afonsomarques.myrefritech.screens.ControllerScreen
-import com.afonsomarques.myrefritech.screens.PdfViewerScreen
 import com.afonsomarques.myrefritech.screens.CarelEasyReferenceScreen
 import com.afonsomarques.myrefritech.screens.CarelEasyAlarmsScreen
 import com.afonsomarques.myrefritech.screens.CarelEasyParametersScreen
@@ -374,9 +373,6 @@ class MainActivity : ComponentActivity() {
                                 onBackClick = {
                                     navController.popBackStack()
                                 },
-                                onManualClick = {
-                                    navController.navigate("pdf_manual")
-                                },
                                 onAlarmsClick = {
                                     navController.navigate("carel_easy_alarms")
                                 },
@@ -407,14 +403,6 @@ class MainActivity : ComponentActivity() {
 
                         composable("carel_easy_parameters") {
                             CarelEasyParametersScreen(
-                                onBackClick = {
-                                    navController.popBackStack()
-                                }
-                            )
-                        }
-
-                        composable("pdf_manual") {
-                            PdfViewerScreen(
                                 onBackClick = {
                                     navController.popBackStack()
                                 }
