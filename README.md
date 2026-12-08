@@ -86,6 +86,14 @@ Observação
 
 O MyRefriTech é uma ferramenta de apoio ao diagnóstico técnico. Suas orientações não substituem o conhecimento profissional, os procedimentos de segurança ou as recomendações dos fabricantes dos equipamentos.
 
+## Download do aplicativo
+
+A versão mais recente do MyRefriTech está disponível para download no GitHub Releases.
+
+[⬇️ Baixar MyRefriTech](https://github.com/afonsomarquesEh9/MyRefriTech/releases/latest)
+
+Requisito mínimo: Android 8.0 (API 26).
+
 MyRefriTech — Nós caçamos os problemas com você.
 
 Desenvolvido por Afonso Cézar Marques da Silva.
