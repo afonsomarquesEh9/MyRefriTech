@@ -18,7 +18,8 @@ Este projeto também faz parte da minha jornada de aprendizado em Análise e Des
 - **Investigação técnica interativa:** perguntas e verificações que auxiliam o profissional durante o processo de diagnóstico.
 - **Varredura técnica completa:** sequência de verificações para uma investigação mais abrangente.
 - **Resumo da investigação:** apresentação das informações obtidas durante o processo de diagnóstico.
-- **Consulta offline de manuais técnicos:** acesso a manuais de controladores eletrônicos sem necessidade de conexão com a internet.
+- **Consulta offline de alarmes e parâmetros de controladores eletrônicos.
+- **Acesso à documentação técnica oficial do fabricante por meio de links externos.
 - **Interface adaptável:** suporte aos temas claro e escuro.
 - **Funcionamento offline:** utilização das funcionalidades implementadas sem depender de conexão com a internet.
 
